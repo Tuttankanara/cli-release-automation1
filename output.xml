@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.2 on win32)" generated="2026-02-08T21:43:12.631408" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\deust\projects\CLI1\tests">
+<suite id="s1-s1" name="01 Environment" source="C:\Users\deust\projects\CLI1\tests\01_environment.robot">
+<test id="s1-s1-t1" name="Check Required Tools Are Installed" line="8">
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:43:12.698941" level="INFO">Starting process:
+python --version</msg>
+<msg time="2026-02-08T21:43:12.707870" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:43:12.733216" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:43:12.733375" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:43:12.697787" elapsed="0.035610"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-02-08T21:43:12.734995" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2026-02-08T21:43:12.734360" elapsed="0.000714"/>
+</kw>
+<return>
+<value>${result.stdout}</value>
+<status status="PASS" start="2026-02-08T21:43:12.735133" elapsed="0.000043"/>
+</return>
+<msg time="2026-02-08T21:43:12.744700" level="INFO">${python_out} = Python 3.14.2</msg>
+<var>${python_out}</var>
+<arg>python --version</arg>
+<status status="PASS" start="2026-02-08T21:43:12.697298" elapsed="0.047435"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${python_out}</arg>
+<arg>Python</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-02-08T21:43:12.745518" elapsed="0.000449"/>
+</kw>
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:43:12.747025" level="INFO">Starting process:
+mycli --version</msg>
+<msg time="2026-02-08T21:43:12.754539" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:43:12.761592" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:43:12.761748" level="INFO">${result} = &lt;result object with rc 1&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:43:12.746472" elapsed="0.015295"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-02-08T21:43:12.762384" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2026-02-08T21:43:12.762491" level="FAIL">1 != 0</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2026-02-08T21:43:12.761901" elapsed="0.000701">1 != 0</status>
+</kw>
+<return>
+<value>${result.stdout}</value>
+<status status="NOT RUN" start="2026-02-08T21:43:12.762656" elapsed="0.000019"/>
+</return>
+<var>${cli_out}</var>
+<arg>mycli --version</arg>
+<status status="FAIL" start="2026-02-08T21:43:12.746254" elapsed="0.016501">1 != 0</status>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${cli_out}</arg>
+<arg>mycli</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-02-08T21:43:12.763263" elapsed="0.000025"/>
+</kw>
+<status status="FAIL" start="2026-02-08T21:43:12.695492" elapsed="0.068049">1 != 0</status>
+</test>
+<status status="FAIL" start="2026-02-08T21:43:12.671121" elapsed="0.092967"/>
+</suite>
+<suite id="s1-s2" name="02 Cli Health" source="C:\Users\deust\projects\CLI1\tests\02_cli_health.robot">
+<test id="s1-s2-t1" name="CLI Configuration Is Valid" line="7">
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:43:12.770430" level="INFO">Starting process:
+mycli config check</msg>
+<msg time="2026-02-08T21:43:12.777416" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:43:12.784601" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:43:12.784736" level="INFO">${result} = &lt;result object with rc 1&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:43:12.769760" elapsed="0.014994"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-02-08T21:43:12.785377" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2026-02-08T21:43:12.785480" level="FAIL">1 != 0</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2026-02-08T21:43:12.784869" elapsed="0.000682">1 != 0</status>
+</kw>
+<return>
+<value>${result.stdout}</value>
+<status status="NOT RUN" start="2026-02-08T21:43:12.785601" elapsed="0.000014"/>
+</return>
+<var>${output}</var>
+<arg>mycli config check</arg>
+<status status="FAIL" start="2026-02-08T21:43:12.769499" elapsed="0.016179">1 != 0</status>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${output}</arg>
+<arg>Configuration OK</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="NOT RUN" start="2026-02-08T21:43:12.785924" elapsed="0.000020"/>
+</kw>
+<status status="FAIL" start="2026-02-08T21:43:12.768941" elapsed="0.017219">1 != 0</status>
+</test>
+<status status="FAIL" start="2026-02-08T21:43:12.766718" elapsed="0.019824"/>
+</suite>
+<suite id="s1-s3" name="03 Build Tests" source="C:\Users\deust\projects\CLI1\tests\03_build_tests.robot">
+<test id="s1-s3-t1" name="Build CLI Project" line="8">
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:43:12.790358" level="INFO">Starting process:
+mycli build</msg>
+<msg time="2026-02-08T21:43:12.797003" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:43:12.803868" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:43:12.804002" level="INFO">${result} = &lt;result object with rc 1&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:43:12.789897" elapsed="0.014123"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2026-02-08T21:43:12.804581" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<msg time="2026-02-08T21:43:12.804656" level="FAIL">1 != 0</msg>
+<arg>${result.rc}</arg>
+<arg>0</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="FAIL" start="2026-02-08T21:43:12.804134" elapsed="0.000572">1 != 0</status>
+</kw>
+<return>
+<value>${result.stdout}</value>
+<status status="NOT RUN" start="2026-02-08T21:43:12.804752" elapsed="0.000014"/>
+</return>
+<arg>mycli build</arg>
+<status status="FAIL" start="2026-02-08T21:43:12.789708" elapsed="0.015114">1 != 0</status>
+</kw>
+<kw name="Directory Should Exist" owner="OperatingSystem">
+<arg>output</arg>
+<doc>Fails unless the given path points to an existing directory.</doc>
+<status status="NOT RUN" start="2026-02-08T21:43:12.805075" elapsed="0.000022"/>
+</kw>
+<status status="FAIL" start="2026-02-08T21:43:12.789390" elapsed="0.015900">1 != 0</status>
+</test>
+<status status="FAIL" start="2026-02-08T21:43:12.787009" elapsed="0.018701"/>
+</suite>
+<suite id="s1-s4" name="04 Artifact Validation" source="C:\Users\deust\projects\CLI1\tests\04_artifact_validation.robot">
+<test id="s1-s4-t1" name="Verify Release Artifact" line="7">
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-02-08T21:43:12.807683" level="FAIL">File 'C:\Users\deust\projects\CLI1\output\mycli.bin' does not exist.</msg>
+<arg>output/mycli.bin</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="FAIL" start="2026-02-08T21:43:12.807496" elapsed="0.000240">File 'C:\Users\deust\projects\CLI1\output\mycli.bin' does not exist.</status>
+</kw>
+<kw name="File Should Not Be Empty" owner="OperatingSystem">
+<arg>output/mycli.bin</arg>
+<doc>Fails if the specified file is empty.</doc>
+<status status="NOT RUN" start="2026-02-08T21:43:12.807870" elapsed="0.000014"/>
+</kw>
+<status status="FAIL" start="2026-02-08T21:43:12.807274" elapsed="0.000748">File 'C:\Users\deust\projects\CLI1\output\mycli.bin' does not exist.</status>
+</test>
+<status status="FAIL" start="2026-02-08T21:43:12.806075" elapsed="0.002283"/>
+</suite>
+<status status="FAIL" start="2026-02-08T21:43:12.632664" elapsed="0.176057"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="4" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="0" fail="4" skip="0">Tests</stat>
+<stat name="01 Environment" id="s1-s1" pass="0" fail="1" skip="0">Tests.01 Environment</stat>
+<stat name="02 Cli Health" id="s1-s2" pass="0" fail="1" skip="0">Tests.02 Cli Health</stat>
+<stat name="03 Build Tests" id="s1-s3" pass="0" fail="1" skip="0">Tests.03 Build Tests</stat>
+<stat name="04 Artifact Validation" id="s1-s4" pass="0" fail="1" skip="0">Tests.04 Artifact Validation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

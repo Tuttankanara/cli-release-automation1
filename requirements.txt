@@ -1,0 +1,2 @@
+robotframework>=6.1.0
+robotframework-pythonlibcore>=2.3.0

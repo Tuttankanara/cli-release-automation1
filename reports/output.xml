@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.4.1 (Python 3.14.2 on win32)" generated="2026-02-08T21:54:12.766758" rpa="false" schemaversion="5">
+<suite id="s1" name="Tests" source="C:\Users\deust\projects\CLI1\tests">
+<suite id="s1-s1" name="01 Environment" source="C:\Users\deust\projects\CLI1\tests\01_environment.robot">
+<test id="s1-s1-t1" name="Check Required Tools Are Installed" line="8">
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:54:12.823476" level="INFO">Starting process:
+python --version</msg>
+<msg time="2026-02-08T21:54:12.831733" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:54:12.867847" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:54:12.868000" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.822850" elapsed="0.045174"/>
+</kw>
+<if>
+<branch type="IF" condition="${result.rc} != 0">
+<kw name="Log" owner="BuiltIn">
+<arg>STDOUT:\n${result.stdout}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.869444" elapsed="0.000018"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>STDERR:\n${result.stderr}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.869531" elapsed="0.000012"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>Command failed: ${command}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.869593" elapsed="0.000010"/>
+</kw>
+<status status="NOT RUN" start="2026-02-08T21:54:12.868988" elapsed="0.000633"/>
+</branch>
+<status status="PASS" start="2026-02-08T21:54:12.868960" elapsed="0.000682"/>
+</if>
+<return>
+<value>${result.stdout}</value>
+<status status="PASS" start="2026-02-08T21:54:12.869670" elapsed="0.000030"/>
+</return>
+<msg time="2026-02-08T21:54:12.870749" level="INFO">${python_out} = Python 3.14.2</msg>
+<var>${python_out}</var>
+<arg>python --version</arg>
+<status status="PASS" start="2026-02-08T21:54:12.822165" elapsed="0.048610"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${python_out}</arg>
+<arg>Python</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.870962" elapsed="0.000369"/>
+</kw>
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:54:12.872240" level="INFO">Starting process:
+mycli --version</msg>
+<msg time="2026-02-08T21:54:12.879343" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:54:12.907028" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:54:12.907175" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.871771" elapsed="0.035429"/>
+</kw>
+<if>
+<branch type="IF" condition="${result.rc} != 0">
+<kw name="Log" owner="BuiltIn">
+<arg>STDOUT:\n${result.stdout}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.907700" elapsed="0.000017"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>STDERR:\n${result.stderr}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.907775" elapsed="0.000010"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>Command failed: ${command}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.907830" elapsed="0.000009"/>
+</kw>
+<status status="NOT RUN" start="2026-02-08T21:54:12.907295" elapsed="0.000562"/>
+</branch>
+<status status="PASS" start="2026-02-08T21:54:12.907270" elapsed="0.000606"/>
+</if>
+<return>
+<value>${result.stdout}</value>
+<status status="PASS" start="2026-02-08T21:54:12.907901" elapsed="0.000027"/>
+</return>
+<msg time="2026-02-08T21:54:12.921130" level="INFO">${cli_out} = '#' is not recognized as an internal or external command,
+operable program or batch file.
+'#' is not recognized as an internal or external command,
+operable program or batch file.
+'#' is not recognize...</msg>
+<var>${cli_out}</var>
+<arg>mycli --version</arg>
+<status status="PASS" start="2026-02-08T21:54:12.871576" elapsed="0.049589"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${cli_out}</arg>
+<arg>mycli</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.921410" elapsed="0.000283"/>
+</kw>
+<status status="PASS" start="2026-02-08T21:54:12.821618" elapsed="0.100272"/>
+</test>
+<status status="PASS" start="2026-02-08T21:54:12.798680" elapsed="0.123807"/>
+</suite>
+<suite id="s1-s2" name="02 Cli Health" source="C:\Users\deust\projects\CLI1\tests\02_cli_health.robot">
+<test id="s1-s2-t1" name="CLI Configuration Is Valid" line="8">
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:54:12.925994" level="INFO">Starting process:
+mycli config check</msg>
+<msg time="2026-02-08T21:54:12.932278" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:54:12.949704" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:54:12.949842" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.925477" elapsed="0.024382"/>
+</kw>
+<if>
+<branch type="IF" condition="${result.rc} != 0">
+<kw name="Log" owner="BuiltIn">
+<arg>STDOUT:\n${result.stdout}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.950299" elapsed="0.000015"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>STDERR:\n${result.stderr}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.950368" elapsed="0.000010"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>Command failed: ${command}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.950422" elapsed="0.000009"/>
+</kw>
+<status status="NOT RUN" start="2026-02-08T21:54:12.949942" elapsed="0.000504"/>
+</branch>
+<status status="PASS" start="2026-02-08T21:54:12.949922" elapsed="0.000540"/>
+</if>
+<return>
+<value>${result.stdout}</value>
+<status status="PASS" start="2026-02-08T21:54:12.950483" elapsed="0.000023"/>
+</return>
+<msg time="2026-02-08T21:54:12.959112" level="INFO">${output} = '#' is not recognized as an internal or external command,
+operable program or batch file.
+'#' is not recognized as an internal or external command,
+operable program or batch file.
+'#' is not recognize...</msg>
+<var>${output}</var>
+<arg>mycli config check</arg>
+<status status="PASS" start="2026-02-08T21:54:12.925295" elapsed="0.033848"/>
+</kw>
+<kw name="Should Contain" owner="BuiltIn">
+<arg>${output}</arg>
+<arg>Configuration OK</arg>
+<doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.959337" elapsed="0.000252"/>
+</kw>
+<status status="PASS" start="2026-02-08T21:54:12.924916" elapsed="0.034811"/>
+</test>
+<status status="PASS" start="2026-02-08T21:54:12.923015" elapsed="0.037001"/>
+</suite>
+<suite id="s1-s3" name="03 Build Tests" source="C:\Users\deust\projects\CLI1\tests\03_build_tests.robot">
+<test id="s1-s3-t1" name="Build CLI Project" line="9">
+<kw name="Run Command And Check Success" owner="keywords">
+<kw name="Run Process" owner="Process">
+<msg time="2026-02-08T21:54:12.962871" level="INFO">Starting process:
+mycli build</msg>
+<msg time="2026-02-08T21:54:12.969320" level="INFO">Waiting for process to complete.</msg>
+<msg time="2026-02-08T21:54:12.992940" level="INFO">Process completed.</msg>
+<msg time="2026-02-08T21:54:12.993076" level="INFO">${result} = &lt;result object with rc 0&gt;</msg>
+<var>${result}</var>
+<arg>${command}</arg>
+<arg>shell=True</arg>
+<arg>cwd=${workdir}</arg>
+<arg>stdout=PIPE</arg>
+<arg>stderr=PIPE</arg>
+<doc>Runs a process and waits for it to complete.</doc>
+<status status="PASS" start="2026-02-08T21:54:12.962442" elapsed="0.030654"/>
+</kw>
+<if>
+<branch type="IF" condition="${result.rc} != 0">
+<kw name="Log" owner="BuiltIn">
+<arg>STDOUT:\n${result.stdout}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.993541" elapsed="0.000014"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<arg>STDERR:\n${result.stderr}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.993609" elapsed="0.000010"/>
+</kw>
+<kw name="Fail" owner="BuiltIn">
+<arg>Command failed: ${command}</arg>
+<doc>Fails the test with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-02-08T21:54:12.993662" elapsed="0.000008"/>
+</kw>
+<status status="NOT RUN" start="2026-02-08T21:54:12.993180" elapsed="0.000506"/>
+</branch>
+<status status="PASS" start="2026-02-08T21:54:12.993160" elapsed="0.000543"/>
+</if>
+<return>
+<value>${result.stdout}</value>
+<status status="PASS" start="2026-02-08T21:54:12.993725" elapsed="0.000023"/>
+</return>
+<arg>mycli build</arg>
+<status status="PASS" start="2026-02-08T21:54:12.962277" elapsed="0.039744"/>
+</kw>
+<kw name="Directory Should Exist" owner="OperatingSystem">
+<msg time="2026-02-08T21:54:13.002487" level="INFO" html="true">Directory '&lt;a href="file://C:\Users\deust\projects\CLI1\output"&gt;C:\Users\deust\projects\CLI1\output&lt;/a&gt;' exists.</msg>
+<arg>output</arg>
+<doc>Fails unless the given path points to an existing directory.</doc>
+<status status="PASS" start="2026-02-08T21:54:13.002246" elapsed="0.000294"/>
+</kw>
+<status status="PASS" start="2026-02-08T21:54:12.961986" elapsed="0.040710"/>
+</test>
+<status status="PASS" start="2026-02-08T21:54:12.960330" elapsed="0.042684"/>
+</suite>
+<suite id="s1-s4" name="04 Artifact Validation" source="C:\Users\deust\projects\CLI1\tests\04_artifact_validation.robot">
+<test id="s1-s4-t1" name="Verify Release Artifact" line="8">
+<kw name="File Should Exist" owner="OperatingSystem">
+<msg time="2026-02-08T21:54:13.005464" level="INFO" html="true">File '&lt;a href="file://C:\Users\deust\projects\CLI1\output\mycli.bin"&gt;C:\Users\deust\projects\CLI1\output\mycli.bin&lt;/a&gt;' exists.</msg>
+<arg>output/mycli.bin</arg>
+<doc>Fails unless the given ``path`` points to an existing file.</doc>
+<status status="PASS" start="2026-02-08T21:54:13.005311" elapsed="0.000198"/>
+</kw>
+<kw name="File Should Not Be Empty" owner="OperatingSystem">
+<msg time="2026-02-08T21:54:13.005794" level="INFO" html="true">File '&lt;a href="file://C:\Users\deust\projects\CLI1\output\mycli.bin"&gt;C:\Users\deust\projects\CLI1\output\mycli.bin&lt;/a&gt;' contains 15 bytes.</msg>
+<arg>output/mycli.bin</arg>
+<doc>Fails if the specified file is empty.</doc>
+<status status="PASS" start="2026-02-08T21:54:13.005660" elapsed="0.000169"/>
+</kw>
+<status status="PASS" start="2026-02-08T21:54:13.005083" elapsed="0.000894"/>
+</test>
+<status status="PASS" start="2026-02-08T21:54:13.003727" elapsed="0.002567"/>
+</suite>
+<status status="PASS" start="2026-02-08T21:54:12.768341" elapsed="0.238341"/>
+</suite>
+<statistics>
+<total>
+<stat pass="4" fail="0" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tests" id="s1" pass="4" fail="0" skip="0">Tests</stat>
+<stat name="01 Environment" id="s1-s1" pass="1" fail="0" skip="0">Tests.01 Environment</stat>
+<stat name="02 Cli Health" id="s1-s2" pass="1" fail="0" skip="0">Tests.02 Cli Health</stat>
+<stat name="03 Build Tests" id="s1-s3" pass="1" fail="0" skip="0">Tests.03 Build Tests</stat>
+<stat name="04 Artifact Validation" id="s1-s4" pass="1" fail="0" skip="0">Tests.04 Artifact Validation</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

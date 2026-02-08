@@ -1,0 +1,30 @@
+@echo off
+# -------------------------------------------------------------------
+# Fake CLI for demonstration
+# Supports: --version, config check, build
+# -------------------------------------------------------------------
+
+# Handle --version
+if "%1"=="--version" (
+    echo mycli version 1.0.0
+    exit /b 0
+)
+
+# Handle configuration check
+if "%1"=="config" (
+    if "%2"=="check" (
+        echo Configuration OK
+        exit /b 0
+    )
+)
+
+# Handle build command
+if "%1"=="build" (
+    if not exist output mkdir output
+    echo dummy binary > output\mycli.bin
+    exit /b 0
+)
+
+# Unknown command
+echo Unknown command
+exit /b 1
