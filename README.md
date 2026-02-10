@@ -42,9 +42,6 @@ The project is split into four stages (test suites):
 ## Getting Started
 
 1. Clone the project:
-
-```bash
-git clone <repo_url>
 cd cli-release-automation
 Install dependencies:
 
